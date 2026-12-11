@@ -131,4 +131,5 @@ $('cetak').innerHTML=x;document.body.classList.add('prr');window.print()}
 const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 $('lihat').onclick=()=>{const p=$('pw'),t=p.type==='password';p.type=t?'text':'password';$('lihat').textContent=t?'Sorok':'Lihat'};
 $('kunci').onsubmit=async ev=>{ev.preventDefault();$('msg').textContent='';$('go').disabled=true;$('go').textContent='Membuka…';try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(P.s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(P.i)},key,b(P.d))));D.forEach((r,i)=>r.id=i);$('pw').value='';$('kunci').hidden=true;$('app').hidden=false;$('cari').oninput=roster;mula();draw()}catch(x){$('msg').textContent='Kata laluan salah. Cuba lagi.';const c=document.querySelector('.login');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}$('go').disabled=false;$('go').textContent='Buka dashboard →'};
-</script></body></html>
+</script><script data-goatcounter="https://azhanah.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
