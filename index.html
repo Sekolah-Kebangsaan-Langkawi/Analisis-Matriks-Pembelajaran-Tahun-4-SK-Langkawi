@@ -33,6 +33,9 @@ select{font:inherit;width:100%;padding:11px;border:1px solid #c7d2e8;border-radi
 @media print{body{background:#fff}.menu,.btns,.noprint,#app>.hero{display:none!important}.card{box-shadow:none;border:1px solid #ccd}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #cetak{display:none}
 @media print{@page{size:A4;margin:12mm}body.prr #app>*{display:none!important}body.prr #app>#cetak{display:block!important}#cetak{font-size:12px}#cetak h1{font-size:18px}#cetak h2{margin:14px 0 6px;break-after:avoid}#cetak table{font-size:11px}#cetak th,#cetak td{padding:4px 6px}#cetak tr,#cetak .blk{break-inside:avoid}#cetak .bar{height:18px}}
+details.lipat{border:0;padding:0}.lipat summary{list-style:none;display:block}.lipat summary::-webkit-details-marker{display:none}.lipat summary h2{margin:0}
+.lipat summary:after{content:"👆 Tekan untuk lihat senarai ▼";display:block;margin-top:10px;text-align:center;padding:11px;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#4f46e5);color:#fff;font-size:14px}
+.lipat[open] summary:after{content:"Tutup senarai ▲";background:#e6edfd;color:#1d4ed8}.lipat[open] summary{margin-bottom:12px}
 </style></head><body>
 <form id="kunci"><div class="orb"></div><div class="orb o2"></div><div class="login">
 <div class="crest" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#0b1f4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V28M19 40V20M30 40V25M41 40V12"/><path d="M7 19l12-9 11 6 11-10"/></svg></div>
@@ -48,8 +51,8 @@ select{font:inherit;width:100%;padding:11px;border:1px solid #c7d2e8;border-radi
 <section class="card"><h2>Taburan gred</h2><div id="gred"></div></section>
 <div class="btns" id="bs"></div>
 <section class="card"><h2>Bahagian belum dikuasai</h2><div class="sc" id="bah"></div></section>
-<section class="card"><h2>Perlu intervensi (gred E dan F)</h2><div class="sc" id="int"></div></section>
-<section class="card"><h2>Senarai markah murid</h2><input id="cari" type="search" placeholder="Cari nama murid" aria-label="Cari nama murid"><div class="sc" id="sen"></div></section></div>
+<section class="card"><details class="lipat"><summary><h2>Perlu intervensi (gred E dan F)</h2></summary><div class="sc" id="int"></div></details></section>
+<section class="card"><details class="lipat"><summary><h2>Senarai markah murid</h2></summary><input id="cari" type="search" placeholder="Cari nama murid" aria-label="Cari nama murid"><div class="sc" id="sen"></div></details></section></div>
 <div class="pane" id="p-hampir" hidden><section class="card"><h2>Hampir naik gred</h2><div class="btns sub" id="bs2"></div><div class="sc" id="hampir"></div></section></div>
 <div class="pane" id="p-profil" hidden><section class="card noprint"><h2>Profil murid</h2><select id="pilih" aria-label="Pilih murid"></select></section><section class="card" id="slip"></section></div>
 <div class="pane" id="p-kumpulan" hidden><section class="card"><h2>Kumpulan intervensi</h2><div class="btns sub" id="bs3"></div><div id="kumpulan"></div></section></div>
